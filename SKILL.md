@@ -131,6 +131,10 @@ Frontier format, updated after every panel round (`python scripts/dulta.py front
 | Candidate | Reached via (edge, direction) | Kind | Status OPEN / DEFERRED (reason) / TAKEN (Mn) / REOPENED |
 ```
 
+## Code retrieval (saves tokens)
+
+If jcodemunch tools (`mcp__jcodemunch__*`) are connected, use them on source files over about 300 lines instead of reading them whole: `resolve_repo` (`index_folder` if new), then `search_symbols`, `get_file_outline` and `get_symbol_source`; after an edit, `index_file`. In its compact surface call these through `order(action, args)`, with `allow_state_change: true` to index. Read short files, Markdown and config directly. Without the tools, Grep, then Read the range. It finds code; it measures nothing, so take claims from the source.
+
 ## Workflow
 
 ### Step 0. Tooling inventory
